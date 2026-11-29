@@ -39,9 +39,11 @@ test('two players fight a full battle and start a rematch in the same room', asy
   await expect(guest.getByTestId('my-afloat')).toHaveText('0 of 5 ships afloat');
 
   // Fleets are revealed and verified on both sides.
-  await expect(host.getByText('Fair play check passed')).toBeVisible();
-  await expect(guest.getByText('Fair play check passed')).toBeVisible();
+  // The fair-play check is silent when it passes and would raise an alert if it failed.
   await expect(guest.getByRole('heading', { name: "Hana's fleet" })).toBeAttached();
+  await expect(host.getByRole('heading', { name: "Gus's fleet" })).toBeAttached();
+  await expect(host.getByText('Fair play check')).toHaveCount(0);
+  await expect(guest.getByText('Fair play check')).toHaveCount(0);
 
   // Rematch without a new room.
   await guest.getByRole('button', { name: 'Play again' }).click();

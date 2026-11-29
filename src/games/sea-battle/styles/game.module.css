@@ -363,18 +363,20 @@
   font-weight: 600;
 }
 
-/* Turn card: a light piece on the table, so it reads as the thing to look at. */
+/* Turn strip: one compact line, so the seas get the space. Wraps on narrow screens. */
 .turn {
   --text: var(--ink);
   --text-muted: var(--muted);
   position: relative;
-  display: grid;
-  gap: 6px;
-  padding: 14px 18px 16px 22px;
-  border-radius: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+  padding: 8px 16px 8px 22px;
+  border-radius: 16px;
   background: #fff;
   color: var(--ink);
-  box-shadow: var(--shadow);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22), 0 8px 18px rgba(0, 0, 0, 0.25);
   overflow: hidden;
   animation: rise 260ms ease-out;
 }
@@ -393,8 +395,9 @@
 
 .turnLabel {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .asked {
@@ -402,27 +405,29 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
-.turn .asked {
-  font-size: 1.08rem;
+.turnHint {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
-/* Phones: keep the turn card short so the board stays in view. */
 @media (max-width: 560px) {
   .turn {
-    gap: 4px;
-    padding: 10px 14px 12px 20px;
+    padding: 8px 12px 8px 18px;
     font-size: 0.92rem;
   }
 
   .turnLabel {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
   }
 
-  .turn .asked {
-    font-size: 1rem;
+  /* On phones the prompt takes its own short line under the label. */
+  .turnHint {
+    margin-left: 0;
+    flex-basis: 100%;
   }
 }
 
@@ -1098,10 +1103,11 @@ button.cell:disabled {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 1px 12px;
+  padding: 0 10px;
   border: 2px solid currentColor;
-  border-radius: 10px;
+  border-radius: 9px;
   font-family: var(--font-display);
+  font-size: 0.88rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;

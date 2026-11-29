@@ -448,13 +448,12 @@ function TurnCard({ round, seat, theirName }: { round: Round; seat: Seat; theirN
           </span>
         </span>
       )}
-      <span>
-        {mine
-          ? waitingResult
-            ? t('battle.waitingResult')
-            : t('battle.aim')
-          : t('battle.theyAim', { name: theirName })}
-      </span>
+      {/* The label already says whose turn it is; only the player to move needs a prompt. */}
+      {mine && (
+        <span className={styles.turnHint}>
+          {waitingResult ? t('battle.waitingResult') : t('battle.aim')}
+        </span>
+      )}
     </section>
   );
 }
@@ -633,11 +632,7 @@ function Finished({ state, seat, theirName }: RoomProps) {
           {won ? t('finished.youWin') : t('finished.youLose', { name: theirName })}
         </h1>
         <p>{t(won ? 'finished.winText' : 'finished.loseText', { name: theirName })}</p>
-        {fair === true && (
-          <span className={styles.fair}>
-            <span aria-hidden="true">✓</span> {t('finished.verified')}
-          </span>
-        )}
+        {/* The fair-play check runs silently; it only shows when it fails. */}
         {fair === false && (
           <p className={`${styles.fair} ${styles.unfair}`} role="alert">
             {t('finished.notVerified', { name: theirName })}
