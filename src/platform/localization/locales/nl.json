@@ -1,0 +1,147 @@
+{
+  "app": {
+    "title": "Slag op zee",
+    "tagline": "Verstop je vloot. Kies je schoten. Twee spelers, twee schermen.",
+    "brand": "One Pan Family Games"
+  },
+  "common": {
+    "back": "Terug",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "yes": "Ja",
+    "no": "Nee",
+    "you": "Jij",
+    "leave": "Spel verlaten",
+    "leaveConfirm": "Wil je dit spel verlaten? Het spel stopt dan voor beide spelers.",
+    "home": "Terug naar start",
+    "retry": "Probeer opnieuw"
+  },
+  "home": {
+    "create": "Spel maken",
+    "join": "Meedoen",
+    "howTo": "Zo speel je"
+  },
+  "settings": {
+    "language": "Taal",
+    "mute": "Geluid uitzetten",
+    "unmute": "Geluid aanzetten"
+  },
+  "create": {
+    "title": "Maak een spel",
+    "name": "Jouw naam",
+    "submit": "Kamer maken",
+    "creating": "Kamer wordt gemaakt…"
+  },
+  "join": {
+    "title": "Doe mee met een spel",
+    "code": "Kamercode",
+    "codeHint": "De 8 letters en cijfers op het scherm van de spelleider.",
+    "codeInvalid": "Dat lijkt geen kamercode. Kijk het na en probeer het opnieuw.",
+    "nameRequired": "Vul je naam in.",
+    "submit": "Vraag om mee te doen",
+    "invited": "Je bent uitgenodigd voor kamer {{code}}."
+  },
+  "lobby": {
+    "title": "Wachtkamer",
+    "invite": "Nodig de tweede speler uit",
+    "scan": "Scan met de camera van een telefoon, of deel de link.",
+    "qrAlt": "QR-code met de uitnodigingslink",
+    "roomCode": "Kamercode",
+    "copyLink": "Link kopiëren",
+    "copied": "Gekopieerd!",
+    "share": "Delen",
+    "shareText": "Doe mee met mijn slag op zee!",
+    "players": "Spelers",
+    "host": "Spelleider",
+    "waitingPlayer": "Wachten tot een speler meedoet…",
+    "joinRequest": "{{name}} wil meedoen",
+    "approve": "Binnenlaten",
+    "decline": "Weigeren",
+    "start": "Spel starten",
+    "startHint": "Je kunt starten zodra er een tweede speler is.",
+    "waitingHost": "Je bent binnen! Wachten tot {{name}} het spel start…"
+  },
+  "status": {
+    "connecting": "Verbinden met je tegenstander…",
+    "awaitingApproval": "Wachten tot de spelleider je binnenlaat…",
+    "reconnecting": "Verbinding verbroken. Opnieuw verbinden…",
+    "signalingLost": "Opnieuw verbinden met de uitnodigingsdienst. Je huidige spel gaat gewoon door.",
+    "roomNotFound": "We kunnen die kamer niet vinden. Kijk de code na en check of de spelleider het spel nog open heeft.",
+    "rejectedFull": "In die kamer zitten al twee spelers.",
+    "rejectedDeclined": "De spelleider heeft je verzoek om mee te doen geweigerd.",
+    "sessionExpired": "Je plek in dat spel is er niet meer.",
+    "hostLeft": "De spelleider heeft het spel verlaten.",
+    "failed": "Er kan geen directe verbinding worden gemaakt. Sommige netwerken blokkeren verbindingen tussen apparaten. Probeer een ander netwerk, zoals mobiele data.",
+    "opponentDisconnected": "{{name}} heeft geen verbinding meer. Even wachten tot die terug is…",
+    "online": "Verbonden",
+    "offline": "Niet verbonden"
+  },
+  "place": {
+    "title": "Zet je vloot neer",
+    "hint": "Tik op een schip en daarna op het water om het te verplaatsen.",
+    "rotate": "Draaien",
+    "shuffle": "Husselen",
+    "ready": "Klaar voor de strijd",
+    "locked": "Vloot staat vast",
+    "waiting": "Wachten tot {{name}} de vloot heeft neergezet…",
+    "cantPlace": "Dat schip past daar niet.",
+    "selected": "{{ship}} gekozen"
+  },
+  "battle": {
+    "round": "Ronde {{n}}",
+    "yourTurn": "Jouw beurt",
+    "theirTurn": "Beurt van {{name}}",
+    "aim": "Kies een vakje in vijandelijk water.",
+    "waitingResult": "Schot is onderweg…",
+    "theyAim": "{{name}} is aan het richten…",
+    "enemyWaters": "Vijandelijk water",
+    "yourFleet": "Jouw vloot",
+    "miss": "Mis",
+    "hit": "Raak!",
+    "sunk": "Gezonken!",
+    "youMiss": "Je schoot op {{cell}}.",
+    "youHit": "Je schoot op {{cell}}.",
+    "youSunk": "Je hebt hun {{ship}} laten zinken!",
+    "theyMiss": "{{name}} schoot op {{cell}}.",
+    "theyHit": "{{name}} raakte je schip op {{cell}}.",
+    "theySunk": "{{name}} heeft je {{ship}} laten zinken!",
+    "afloat": "{{n}} van {{total}} schepen drijven nog",
+    "cellUntried": "{{cell}}, nog niet beschoten",
+    "cellMiss": "{{cell}}, mis",
+    "cellHit": "{{cell}}, raak",
+    "cellSunk": "{{cell}}, gezonken",
+    "cellShip": "{{cell}}, jouw {{ship}}",
+    "cellWater": "{{cell}}, open water"
+  },
+  "ship": {
+    "flagship": "Vlaggenschip",
+    "frigate": "Fregat",
+    "cutter": "Kotter",
+    "sub": "Duikboot",
+    "dinghy": "Sloep"
+  },
+  "finished": {
+    "youWin": "Jij wint!",
+    "youLose": "{{name}} wint!",
+    "winText": "Je hebt de hele vloot van {{name}} laten zinken.",
+    "loseText": "{{name}} heeft je hele vloot laten zinken.",
+    "theirFleet": "Vloot van {{name}}",
+    "verified": "Eerlijk gespeeld: gecontroleerd",
+    "notVerified": "Controle mislukt: de antwoorden van {{name}} kloppen niet met de getoonde vloot.",
+    "rematch": "Nog een keer",
+    "rematchWaiting": "Wachten op {{name}}…",
+    "rematchOffered": "{{name}} wil nog een keer spelen!"
+  },
+  "howTo": {
+    "title": "Zo speel je",
+    "step1": "Eén speler maakt een spel en nodigt de ander uit met de QR-code, de link of de kamercode.",
+    "step2": "Elke speler zet in het geheim vijf schepen op de eigen zee.",
+    "step3": "Kies om de beurt één vakje in vijandelijk water.",
+    "step4": "Raak geeft een vlam, mis geeft een plons. Raak elk vakje van een schip om het te laten zinken.",
+    "step5": "Wie als eerste de hele vijandelijke vloot laat zinken, wint!"
+  },
+  "error": {
+    "createFailed": "We konden geen kamer maken. Check je internetverbinding en probeer het opnieuw.",
+    "insecureContext": "Deze pagina heeft een veilige (HTTPS) verbinding nodig om je vloot geheim te houden."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "app": {
+    "title": "Sea Battle",
+    "tagline": "Hide your fleet. Call your shots. Two players, two screens.",
+    "brand": "One Pan Family Games"
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "you": "You",
+    "leave": "Leave game",
+    "leaveConfirm": "Leave this game? The game will end for both players.",
+    "home": "Back to home",
+    "retry": "Try again"
+  },
+  "home": {
+    "create": "Create game",
+    "join": "Join game",
+    "howTo": "How to play"
+  },
+  "settings": {
+    "language": "Language",
+    "mute": "Turn sounds off",
+    "unmute": "Turn sounds on"
+  },
+  "create": {
+    "title": "Create a game",
+    "name": "Your name",
+    "submit": "Create room",
+    "creating": "Creating room…"
+  },
+  "join": {
+    "title": "Join a game",
+    "code": "Room code",
+    "codeHint": "The 8 letters and numbers on the host's screen.",
+    "codeInvalid": "That doesn't look like a room code. Check it and try again.",
+    "nameRequired": "Please enter your name.",
+    "submit": "Ask to join",
+    "invited": "You've been invited to room {{code}}."
+  },
+  "lobby": {
+    "title": "Game lobby",
+    "invite": "Invite the second player",
+    "scan": "Scan with a phone camera, or share the link.",
+    "qrAlt": "QR code containing the invitation link",
+    "roomCode": "Room code",
+    "copyLink": "Copy link",
+    "copied": "Copied!",
+    "share": "Share",
+    "shareText": "Join my Sea Battle game!",
+    "players": "Players",
+    "host": "Host",
+    "waitingPlayer": "Waiting for a player to join…",
+    "joinRequest": "{{name}} wants to join",
+    "approve": "Let them in",
+    "decline": "Decline",
+    "start": "Start game",
+    "startHint": "You can start once a second player has joined.",
+    "waitingHost": "You're in! Waiting for {{name}} to start the game…"
+  },
+  "status": {
+    "connecting": "Connecting to opponent…",
+    "awaitingApproval": "Waiting for the host to let you in…",
+    "reconnecting": "Connection lost. Reconnecting…",
+    "signalingLost": "Reconnecting to the invitation service. Your current game is not affected.",
+    "roomNotFound": "We couldn't find that room. Check the code, and make sure the host still has the game open.",
+    "rejectedFull": "That room already has two players.",
+    "rejectedDeclined": "The host declined your request to join.",
+    "sessionExpired": "Your place in that game is no longer available.",
+    "hostLeft": "The host has left the game.",
+    "failed": "Unable to establish a direct connection. Some networks block connections between devices. Try another network, such as mobile data.",
+    "opponentDisconnected": "{{name}} lost connection. Waiting for them to come back…",
+    "online": "Connected",
+    "offline": "Disconnected"
+  },
+  "place": {
+    "title": "Position your fleet",
+    "hint": "Tap a ship, then tap the water to move it there.",
+    "rotate": "Rotate",
+    "shuffle": "Shuffle",
+    "ready": "Ready for battle",
+    "locked": "Fleet locked in",
+    "waiting": "Waiting for {{name}} to position their fleet…",
+    "cantPlace": "That ship doesn't fit there.",
+    "selected": "{{ship}} selected"
+  },
+  "battle": {
+    "round": "Round {{n}}",
+    "yourTurn": "Your turn",
+    "theirTurn": "{{name}}'s turn",
+    "aim": "Pick a square in enemy waters.",
+    "waitingResult": "Shot away…",
+    "theyAim": "{{name}} is taking aim…",
+    "enemyWaters": "Enemy waters",
+    "yourFleet": "Your fleet",
+    "miss": "Miss",
+    "hit": "Hit!",
+    "sunk": "Sunk!",
+    "youMiss": "You fired at {{cell}}.",
+    "youHit": "You fired at {{cell}}.",
+    "youSunk": "You sank their {{ship}}!",
+    "theyMiss": "{{name}} fired at {{cell}}.",
+    "theyHit": "{{name}} hit your ship at {{cell}}.",
+    "theySunk": "{{name}} sank your {{ship}}!",
+    "afloat": "{{n}} of {{total}} ships afloat",
+    "cellUntried": "{{cell}}, not fired at yet",
+    "cellMiss": "{{cell}}, miss",
+    "cellHit": "{{cell}}, hit",
+    "cellSunk": "{{cell}}, sunk",
+    "cellShip": "{{cell}}, your {{ship}}",
+    "cellWater": "{{cell}}, open water"
+  },
+  "ship": {
+    "flagship": "Flagship",
+    "frigate": "Frigate",
+    "cutter": "Cutter",
+    "sub": "Submarine",
+    "dinghy": "Dinghy"
+  },
+  "finished": {
+    "youWin": "You win!",
+    "youLose": "{{name}} wins!",
+    "winText": "You sank {{name}}'s whole fleet.",
+    "loseText": "{{name}} sank your whole fleet.",
+    "theirFleet": "{{name}}'s fleet",
+    "verified": "Fair play check passed",
+    "notVerified": "Fair play check failed: {{name}}'s answers don't match the fleet they revealed.",
+    "rematch": "Play again",
+    "rematchWaiting": "Waiting for {{name}}…",
+    "rematchOffered": "{{name}} wants to play again!"
+  },
+  "howTo": {
+    "title": "How to play",
+    "step1": "One player creates a game and invites the other with the QR code, link or room code.",
+    "step2": "Each player secretly positions five ships on their own sea.",
+    "step3": "Take turns picking one square in enemy waters.",
+    "step4": "A hit shows a flame, a miss shows a splash. Hit every square of a ship to sink it.",
+    "step5": "The first captain to sink the whole enemy fleet wins!"
+  },
+  "error": {
+    "createFailed": "We couldn't create a room. Check your internet connection and try again.",
+    "insecureContext": "This page needs a secure (HTTPS) connection to keep your fleet secret."
+  }
+}

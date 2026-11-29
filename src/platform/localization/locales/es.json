@@ -1,0 +1,147 @@
+{
+  "app": {
+    "title": "Batalla en el mar",
+    "tagline": "Esconde tu flota. Elige tus disparos. Dos jugadores, dos pantallas.",
+    "brand": "One Pan Family Games"
+  },
+  "common": {
+    "back": "Atrás",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "yes": "Sí",
+    "no": "No",
+    "you": "Tú",
+    "leave": "Salir de la partida",
+    "leaveConfirm": "¿Quieres salir de esta partida? La partida terminará para los dos jugadores.",
+    "home": "Volver al inicio",
+    "retry": "Intentar de nuevo"
+  },
+  "home": {
+    "create": "Crear partida",
+    "join": "Unirse a una partida",
+    "howTo": "Cómo se juega"
+  },
+  "settings": {
+    "language": "Idioma",
+    "mute": "Apagar los sonidos",
+    "unmute": "Encender los sonidos"
+  },
+  "create": {
+    "title": "Crear una partida",
+    "name": "Tu nombre",
+    "submit": "Crear sala",
+    "creating": "Creando la sala…"
+  },
+  "join": {
+    "title": "Unirse a una partida",
+    "code": "Código de la sala",
+    "codeHint": "Las 8 letras y números que aparecen en la pantalla del anfitrión.",
+    "codeInvalid": "Eso no parece un código de sala. Revísalo e inténtalo de nuevo.",
+    "nameRequired": "Escribe tu nombre.",
+    "submit": "Pedir unirse",
+    "invited": "Te han invitado a la sala {{code}}."
+  },
+  "lobby": {
+    "title": "Sala de espera",
+    "invite": "Invita al segundo jugador",
+    "scan": "Escanea con la cámara de un teléfono o comparte el enlace.",
+    "qrAlt": "Código QR con el enlace de invitación",
+    "roomCode": "Código de la sala",
+    "copyLink": "Copiar enlace",
+    "copied": "¡Copiado!",
+    "share": "Compartir",
+    "shareText": "¡Únete a mi batalla en el mar!",
+    "players": "Jugadores",
+    "host": "Anfitrión",
+    "waitingPlayer": "Esperando a que se una un jugador…",
+    "joinRequest": "{{name}} quiere unirse",
+    "approve": "Dejar entrar",
+    "decline": "Rechazar",
+    "start": "Empezar partida",
+    "startHint": "Puedes empezar cuando se una un segundo jugador.",
+    "waitingHost": "¡Ya estás dentro! Esperando a que {{name}} empiece la partida…"
+  },
+  "status": {
+    "connecting": "Conectando con tu rival…",
+    "awaitingApproval": "Esperando a que el anfitrión te deje entrar…",
+    "reconnecting": "Se perdió la conexión. Reconectando…",
+    "signalingLost": "Reconectando con el servicio de invitaciones. Tu partida actual no se ve afectada.",
+    "roomNotFound": "No encontramos esa sala. Revisa el código y comprueba que el anfitrión sigue con el juego abierto.",
+    "rejectedFull": "Esa sala ya tiene dos jugadores.",
+    "rejectedDeclined": "El anfitrión rechazó tu petición para unirte.",
+    "sessionExpired": "Tu lugar en esa partida ya no está disponible.",
+    "hostLeft": "El anfitrión ha salido de la partida.",
+    "failed": "No se pudo establecer una conexión directa. Algunas redes bloquean las conexiones entre dispositivos. Prueba con otra red, como los datos móviles.",
+    "opponentDisconnected": "{{name}} perdió la conexión. Esperando a que vuelva…",
+    "online": "Con conexión",
+    "offline": "Sin conexión"
+  },
+  "place": {
+    "title": "Coloca tu flota",
+    "hint": "Toca un barco y luego toca el agua para moverlo allí.",
+    "rotate": "Girar",
+    "shuffle": "Mezclar",
+    "ready": "Listo para la batalla",
+    "locked": "Flota colocada",
+    "waiting": "Esperando a que {{name}} coloque su flota…",
+    "cantPlace": "Ese barco no cabe ahí.",
+    "selected": "{{ship}} seleccionado"
+  },
+  "battle": {
+    "round": "Ronda {{n}}",
+    "yourTurn": "Tu turno",
+    "theirTurn": "Turno de {{name}}",
+    "aim": "Elige una casilla en aguas enemigas.",
+    "waitingResult": "Disparo en camino…",
+    "theyAim": "{{name}} está apuntando…",
+    "enemyWaters": "Aguas enemigas",
+    "yourFleet": "Tu flota",
+    "miss": "Agua",
+    "hit": "¡Tocado!",
+    "sunk": "¡Hundido!",
+    "youMiss": "Disparaste a {{cell}}.",
+    "youHit": "Disparaste a {{cell}}.",
+    "youSunk": "¡Hundiste su {{ship}}!",
+    "theyMiss": "{{name}} disparó a {{cell}}.",
+    "theyHit": "{{name}} tocó tu barco en {{cell}}.",
+    "theySunk": "¡{{name}} hundió tu {{ship}}!",
+    "afloat": "{{n}} de {{total}} barcos a flote",
+    "cellUntried": "{{cell}}, sin disparar",
+    "cellMiss": "{{cell}}, agua",
+    "cellHit": "{{cell}}, tocado",
+    "cellSunk": "{{cell}}, hundido",
+    "cellShip": "{{cell}}, tu {{ship}}",
+    "cellWater": "{{cell}}, mar abierto"
+  },
+  "ship": {
+    "flagship": "Buque insignia",
+    "frigate": "Fragata",
+    "cutter": "Cúter",
+    "sub": "Submarino",
+    "dinghy": "Bote"
+  },
+  "finished": {
+    "youWin": "¡Ganaste!",
+    "youLose": "¡{{name}} gana!",
+    "winText": "Hundiste toda la flota de {{name}}.",
+    "loseText": "{{name}} hundió toda tu flota.",
+    "theirFleet": "Flota de {{name}}",
+    "verified": "Juego limpio comprobado",
+    "notVerified": "La comprobación falló: las respuestas de {{name}} no coinciden con la flota que mostró.",
+    "rematch": "Jugar otra vez",
+    "rematchWaiting": "Esperando a {{name}}…",
+    "rematchOffered": "¡{{name}} quiere jugar otra vez!"
+  },
+  "howTo": {
+    "title": "Cómo se juega",
+    "step1": "Un jugador crea una partida e invita al otro con el código QR, el enlace o el código de sala.",
+    "step2": "Cada jugador coloca en secreto cinco barcos en su propio mar.",
+    "step3": "Por turnos, elige una casilla en aguas enemigas.",
+    "step4": "Si aciertas aparece una llama; si fallas, una salpicadura. Toca todas las casillas de un barco para hundirlo.",
+    "step5": "¡Gana quien hunda primero toda la flota enemiga!"
+  },
+  "error": {
+    "createFailed": "No pudimos crear la sala. Revisa tu conexión a internet e inténtalo de nuevo.",
+    "insecureContext": "Esta página necesita una conexión segura (HTTPS) para mantener tu flota en secreto."
+  }
+}
