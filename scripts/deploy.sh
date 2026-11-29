@@ -46,7 +46,7 @@ echo "==> 5/6 index.html last (always revalidated), then invalidate entry points
 aws s3 cp dist/index.html "s3://${GAMES_BUCKET}/${PREFIX}/index.html" \
   --cache-control "no-cache" --content-type "text/html; charset=utf-8"
 aws cloudfront create-invalidation --distribution-id "${CLOUDFRONT_DISTRIBUTION_ID}" \
-  --paths "/${PREFIX}" "/${PREFIX}/" "/${PREFIX}/index.html" "/${PREFIX}/favicon.svg" \
+  --paths "/${PREFIX}" "/${PREFIX}/" "/${PREFIX}/index.html" "/${PREFIX}/favicon.svg" "/${PREFIX}/art/*" \
   --query Invalidation.Id --output text
 
 echo "==> 6/6 Verify https://${GAMES_DOMAIN}/${PREFIX}/"

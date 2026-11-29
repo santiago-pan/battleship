@@ -77,9 +77,11 @@ describe('board', () => {
     expect(container.querySelectorAll('[data-ship][aria-hidden]')).toHaveLength(5);
     expect(screen.getByRole('button', { name: 'square 0' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'square 0' })).toHaveAttribute('data-mark', 'hit');
-    // Hit shows a flame, sunk a cross, miss a ring drawn in CSS.
-    expect(container.textContent).toContain('🔥');
-    expect(container.textContent).toContain('✕');
+    // Hit shows an explosion, miss a splash, sunk squares smoking wreckage.
+    expect(container.querySelectorAll('img[src$="explosion.webp"]')).toHaveLength(1);
+    expect(container.querySelectorAll('img[src$="splash.webp"]')).toHaveLength(1);
+    expect(container.querySelectorAll('img[src$="wreck.webp"]')).toHaveLength(2);
+    expect(container.querySelector('img[src$="ships/flagship-h.webp"]')).not.toBeNull();
     await user.click(screen.getByRole('button', { name: 'square 55' }));
     expect(onCell).toHaveBeenCalledWith(55);
   });

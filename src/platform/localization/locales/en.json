@@ -137,7 +137,7 @@
     "step1": "One player creates a game and invites the other with the QR code, link or room code.",
     "step2": "Each player secretly positions five ships on their own sea.",
     "step3": "Take turns picking one square in enemy waters.",
-    "step4": "A hit shows a flame, a miss shows a splash. Hit every square of a ship to sink it.",
+    "step4": "A hit shows an explosion, a miss shows a splash. Hit every square of a ship to sink it.",
     "step5": "The first captain to sink the whole enemy fleet wins!"
   },
   "error": {

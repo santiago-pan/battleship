@@ -5,9 +5,13 @@ distribution `<DISTRIBUTION_ID>`, bucket `games.onepanfamily.com` (eu-west-1), O
 Access Control `<OAC_ID>`, security headers policy
 `<HEADERS_POLICY_ID>`, and the existing `IndexFunction`.
 
-Publishing it needs three changes, then a deploy. **You run every command yourself**,
-from this project's root folder. Nothing existing is modified except the bucket
-policy, which gains one statement.
+**Status: applied on 2026-11-29.** Steps 1 to 5 below were run (by Claude, at the owner's
+request) and the game is live. They are kept as the record of what was changed and as the
+recipe for the next game: an origin `s3-private-sea-battle` and a behavior `/sea-battle*`
+were added to the distribution, and the bucket policy gained one statement.
+
+Run from this project's root folder. Nothing existing was modified except the bucket
+policy, which gained one statement.
 
 ## 1. Download the current distribution config (read-only)
 

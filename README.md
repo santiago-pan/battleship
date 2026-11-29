@@ -24,6 +24,18 @@ npm run build
 npm run deploy           # asks before uploading; needs .env (see .env.example)
 ```
 
+### Artwork
+
+The ships, shot markers, water and cover illustration were generated with the OpenAI
+Images API and are shipped as plain WebP files in `public/art/`. The game itself makes
+no AI calls. If an image fails to load, ships fall back to a simple drawn hull.
+
+```bash
+node --env-file=../who-is-who/.env scripts/generate-art.mjs --all   # originals -> art/raw/ (costs money)
+node --env-file=../who-is-who/.env scripts/generate-art.mjs sub --force --reference art/raw/flagship.png
+node scripts/optimize-art.mjs                                        # art/raw/ -> public/art/
+```
+
 To play against yourself, open `http://localhost:5174/sea-battle/?transport=local` in
 two tabs (dev builds only).
 

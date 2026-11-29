@@ -137,7 +137,7 @@
     "step1": "Un jugador crea una partida e invita al otro con el código QR, el enlace o el código de sala.",
     "step2": "Cada jugador coloca en secreto cinco barcos en su propio mar.",
     "step3": "Por turnos, elige una casilla en aguas enemigas.",
-    "step4": "Si aciertas aparece una llama; si fallas, una salpicadura. Toca todas las casillas de un barco para hundirlo.",
+    "step4": "Si aciertas aparece una explosión; si fallas, una salpicadura. Toca todas las casillas de un barco para hundirlo.",
     "step5": "¡Gana quien hunda primero toda la flota enemiga!"
   },
   "error": {

@@ -137,7 +137,7 @@
     "step1": "Eén speler maakt een spel en nodigt de ander uit met de QR-code, de link of de kamercode.",
     "step2": "Elke speler zet in het geheim vijf schepen op de eigen zee.",
     "step3": "Kies om de beurt één vakje in vijandelijk water.",
-    "step4": "Raak geeft een vlam, mis geeft een plons. Raak elk vakje van een schip om het te laten zinken.",
+    "step4": "Raak geeft een explosie, mis geeft een plons. Raak elk vakje van een schip om het te laten zinken.",
     "step5": "Wie als eerste de hele vijandelijke vloot laat zinken, wint!"
   },
   "error": {

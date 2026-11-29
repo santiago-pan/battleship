@@ -12,6 +12,11 @@ import styles from '../styles/game.module.css';
 
 export type Mark = 'miss' | 'hit' | 'sunk';
 
+/** URL of a file in public/art/, resolved under the game's base path. */
+export const artUrl = (file: string) => `${import.meta.env.BASE_URL}art/${file}`;
+
+const MARK_ART: Record<Mark, string> = { hit: 'explosion.webp', miss: 'splash.webp', sunk: 'wreck.webp' };
+
 /** A ship to draw: either a placement, or just the cells of a ship that was sunk. */
 export interface DrawnShip {
   id: ShipId;
@@ -62,6 +67,11 @@ export function Board({
   return (
     <div className={styles.sea}>
       <span />
+      <div
+        className={styles.water}
+        aria-hidden="true"
+        style={{ backgroundImage: `url(${artUrl('water.webp')})` }}
+      />
       {COLUMNS.map((letter) => (
         <span key={letter} className={styles.axis} aria-hidden="true">
           {letter}
@@ -119,6 +129,13 @@ export function Board({
               gridColumn: `${colOf(first) + 2} / span ${horizontal ? size : 1}`,
             }}
           >
+            <img
+              src={artUrl(`ships/${ship.id}-${horizontal ? 'h' : 'v'}.webp`)}
+              alt=""
+              draggable={false}
+              // If the artwork cannot load, fall back to the plain drawn hull.
+              onError={(event) => event.currentTarget.parentElement?.setAttribute('data-fallback', '')}
+            />
             {Array.from({ length: size }, (_, i) => (
               <i key={i} />
             ))}
@@ -130,17 +147,13 @@ export function Board({
         <span
           key={cell}
           aria-hidden="true"
-          className={[
-            styles.mark,
-            mark === 'miss' && styles.markMiss,
-            mark === 'sunk' && styles.markSunk,
-            cell === lastCell && styles.markLast,
-          ]
+          data-mark={mark}
+          className={[styles.mark, cell === lastCell && styles.markLast]
             .filter(Boolean)
             .join(' ')}
           style={{ gridRow: rowOf(cell) + 2, gridColumn: colOf(cell) + 2 }}
         >
-          {mark === 'hit' ? '🔥' : mark === 'sunk' ? '✕' : null}
+          <img src={artUrl(MARK_ART[mark])} alt="" draggable={false} />
         </span>
       ))}
     </div>

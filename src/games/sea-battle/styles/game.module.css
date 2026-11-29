@@ -714,34 +714,21 @@
 }
 
 .scene {
-  position: relative;
-  width: min(420px, 92%);
-  aspect-ratio: 21 / 10;
+  width: min(520px, 100%);
+  aspect-ratio: 1050 / 503;
   border-radius: 28px;
   overflow: hidden;
-  background: linear-gradient(#7fd2ff, #c8eeff 58%, #2f8fe0 58%, #0c4f9a);
+  background: linear-gradient(#7fd2ff, #2f8fe0);
   box-shadow: var(--shadow);
   border: 5px solid #fff;
+  animation: rise 420ms ease-out;
 }
 
-.scene svg {
-  position: absolute;
-  inset: 0;
+.scene img {
+  display: block;
   width: 100%;
   height: 100%;
-}
-
-.boat {
-  animation: bob 4s ease-in-out infinite;
-  transform-origin: 50% 80%;
-}
-
-.boat2 {
-  animation-delay: -1.6s;
-}
-
-.waves {
-  animation: drift 7s linear infinite;
+  object-fit: cover;
 }
 
 .title {
@@ -764,7 +751,7 @@
 /* ---------- The sea ---------- */
 
 .sea {
-  --cell-gap: 3px;
+  --cell-gap: 2px;
   display: grid;
   grid-template-columns: 1.1em repeat(10, minmax(0, 1fr));
   grid-template-rows: 1.2em repeat(10, auto);
@@ -782,14 +769,25 @@
   font-weight: 600;
 }
 
+/* One continuous sea under the squares. */
+.water {
+  grid-row: 2 / -1;
+  grid-column: 2 / -1;
+  border-radius: 14px;
+  background-color: #1b62b8;
+  background-size: cover;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18), inset 0 0 40px rgba(2, 20, 46, 0.45);
+  z-index: 0;
+}
+
 .cell {
   position: relative;
   aspect-ratio: 1;
   padding: 0;
   border: 0;
-  border-radius: 22%;
-  background: linear-gradient(160deg, #2b8be6, #1b62b8);
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.18);
+  border-radius: 14%;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
   z-index: 1;
 }
 
@@ -798,12 +796,14 @@ button.cell {
   touch-action: manipulation;
   transition:
     transform 100ms ease,
-    filter 100ms ease;
+    background 100ms ease,
+    box-shadow 100ms ease;
 }
 
 button.cell:hover:not(:disabled) {
-  filter: brightness(1.25);
-  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 0 2px #fff;
+  transform: scale(1.06);
   z-index: 4;
 }
 
@@ -811,39 +811,70 @@ button.cell:disabled {
   cursor: default;
 }
 
-/* Squares you can still call are brighter than ones already tried. */
+/* Squares already called are shaded, so untried water stands out. */
 .cellSpent {
-  background: linear-gradient(160deg, #1d5fa8, #154a86);
+  background: rgba(3, 22, 48, 0.42);
 }
 
 .ship {
   position: relative;
   z-index: 2;
   /* Fixed inset: a percentage would grow with the ship's length and flatten it. */
-  margin: clamp(3px, 0.8vw, 6px);
-  border-radius: 999px;
-  background: linear-gradient(#f4f7fb, #b9c6d6);
-  box-shadow:
-    inset 0 -4px 0 rgba(0, 0, 0, 0.22),
-    0 3px 6px rgba(0, 0, 0, 0.35);
+  margin: clamp(1px, 0.35vw, 3px);
   pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: space-evenly;
-  transition: box-shadow 160ms ease;
+  border-radius: 12px;
+  transition:
+    background 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .shipVertical {
   flex-direction: column;
 }
 
-/* Deck details: a row of portholes, one per square. */
+.ship img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Slight stretch to sit exactly on its squares. */
+  object-fit: fill;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+
+/* The submarine is much slimmer than its squares: keep its true proportions. */
+.ship[data-ship='sub'] img {
+  object-fit: contain;
+}
+
+/* Portholes belong to the drawn fallback hull only. */
 .ship i {
+  display: none;
   width: 0.62em;
   height: 0.62em;
   border-radius: 50%;
   background: var(--ship, #2274d8);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.ship[data-fallback] {
+  margin: clamp(3px, 0.8vw, 6px);
+  border-radius: 999px;
+  background: linear-gradient(#f4f7fb, #b9c6d6);
+  box-shadow:
+    inset 0 -4px 0 rgba(0, 0, 0, 0.22),
+    0 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+.ship[data-fallback] img {
+  display: none;
+}
+
+.ship[data-fallback] i {
+  display: block;
 }
 
 .ship[data-ship='flagship'] {
@@ -867,44 +898,41 @@ button.cell:disabled {
 }
 
 .shipSelected {
-  box-shadow:
-    0 0 0 4px var(--sun),
-    0 6px 12px rgba(0, 0, 0, 0.45);
+  background: rgba(255, 197, 49, 0.3);
+  box-shadow: 0 0 0 3px var(--sun);
   animation: wobble 900ms ease-in-out infinite;
 }
 
-/* A sunk ship: darker, lower in the water, and crossed by the marks on top of it. */
-.shipSunk {
-  background: linear-gradient(#69788c, #3d4a5c);
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35);
+/* A sunk ship: dark and drained, under the smoke markers. */
+.shipSunk img {
+  filter: grayscale(0.85) brightness(0.45) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
 }
 
+.shipSunk[data-fallback] {
+  background: linear-gradient(#69788c, #3d4a5c);
+}
+
+/* Miss: a splash. Hit: an explosion. Sunk: smoking wreckage. Three different shapes. */
 .mark {
   position: relative;
   z-index: 3;
   display: grid;
   place-items: center;
   pointer-events: none;
-  font-size: 1.5em;
-  line-height: 1;
-  animation: stamp 260ms cubic-bezier(0.2, 1.5, 0.4, 1);
+  animation: stamp 300ms cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 
-/* Miss: a splash ring. Hit: a flame. Sunk: a cross. Shape, not only colour. */
-.markMiss::before {
-  content: '';
-  width: 42%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 0.2em solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 0 0.16em rgba(255, 255, 255, 0.25);
+.mark img {
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
 }
 
-.markSunk {
-  color: #ff5470;
-  font-family: var(--font-display);
-  font-weight: 700;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+.mark[data-mark='miss'] img {
+  width: 78%;
+  height: 78%;
+  opacity: 0.92;
 }
 
 .markLast::after {
