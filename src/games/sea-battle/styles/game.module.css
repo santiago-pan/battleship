@@ -540,12 +540,6 @@
   animation: rise 320ms ease-out;
 }
 
-.resultEmoji {
-  font-size: 3.6rem;
-  line-height: 1;
-  animation: bounce 700ms ease-out;
-}
-
 .resultTitle {
   font-size: clamp(2.4rem, 10vw, 3.6rem);
   font-weight: 700;
@@ -671,15 +665,6 @@
   from {
     transform: scale(1.6);
     opacity: 0;
-  }
-}
-
-@keyframes bounce {
-  0% {
-    transform: scale(0.3);
-  }
-  60% {
-    transform: scale(1.2);
   }
 }
 

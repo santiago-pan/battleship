@@ -621,9 +621,6 @@ function Finished({ state, seat, theirName }: RoomProps) {
     <div className={styles.stack}>
       <div className={styles.result}>
         {won && <Confetti />}
-        <span className={styles.resultEmoji} aria-hidden="true">
-          {won ? '🏆' : '🌊'}
-        </span>
         <h1
           className={`${styles.resultTitle} ${won ? styles.resultWon : ''}`}
           data-testid="result"
