@@ -1,9 +1,9 @@
 /**
  * Generates the game's artwork with the OpenAI Images API.
  *
- *   node --env-file=../who-is-who/.env scripts/generate-art.mjs flagship explosion
- *   node --env-file=../who-is-who/.env scripts/generate-art.mjs --all
- *   node --env-file=../who-is-who/.env scripts/generate-art.mjs frigate --force --reference art/raw/flagship.png
+ *   node --env-file=.env scripts/generate-art.mjs flagship explosion
+ *   node --env-file=.env scripts/generate-art.mjs --all
+ *   node --env-file=.env scripts/generate-art.mjs frigate --force --reference art/raw/flagship.png
  *
  * Options: --force (regenerate existing), --reference <image> (match another asset's
  * style via the edits endpoint), --quality low|medium|high, --model <id>, --print.
@@ -180,7 +180,7 @@ if (flag('print')) {
   process.exit(0);
 }
 if (!process.env.OPENAI_API_KEY) {
-  console.error('OPENAI_API_KEY is not set. Run with: node --env-file=../who-is-who/.env …');
+  console.error('OPENAI_API_KEY is not set. Run with: node --env-file=.env scripts/generate-art.mjs …');
   process.exit(1);
 }
 

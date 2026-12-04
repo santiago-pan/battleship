@@ -1,43 +1,87 @@
-# Sea Battle — One Pan Family Games
+<div align="center">
 
-A two-player naval guessing game that runs entirely in the browser: hide five ships on
-a 10 × 10 sea, take turns calling squares, sink the other fleet first. One player's
-browser hosts; the other joins by QR code, link or room code. No backend, no database,
-no accounts.
+<img src="public/art/cover.webp" alt="Sea Battle cover art: a carrier, a frigate and a rescue boat at sea" width="720">
 
-It is an original take on the classic pencil-and-paper sea-battle game, with its own
-name, fleet and artwork. It is the second game on the platform that also runs
-[Who Is Who](../who-is-who).
+# Sea Battle
 
-Production URL (after deployment): https://games.onepanfamily.com/sea-battle/
+**A two-player naval guessing game that runs entirely in the browser.**
+Hide five ships, take turns calling squares, sink the other fleet first.
 
-## Commands
+[**Play it**](https://games.onepanfamily.com/sea-battle/) · [How it works](#how-it-works) · [Run it locally](#run-it-locally)
+
+![React 19](https://img.shields.io/badge/React-19-149eca)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
+![Vite](https://img.shields.io/badge/Vite-8-9135ff)
+![WebRTC](https://img.shields.io/badge/WebRTC-peer--to--peer-e8590c)
+![No backend](https://img.shields.io/badge/backend-none-2f9e44)
+
+</div>
+
+One player's browser hosts the game; the other joins by QR code, link or room code.
+The two browsers then talk directly to each other. There is no game server, no
+database and no accounts.
+
+Sea Battle is an original take on the classic pencil-and-paper game, with its own name,
+fleet and artwork. It is the second of the One Pan Family Games, after
+[Who Is Who?](https://github.com/santiago-pan/who-is-who), and shares its architecture.
+
+## Screenshots
+
+| Place your fleet | Battle |
+|---|---|
+| ![Fleet placement screen](docs/placement.webp) | ![Battle screen with both seas](docs/battle.webp) |
+
+## Features
+
+- **Peer-to-peer.** A WebRTC data channel carries the game. A public signaling service
+  only introduces the two browsers.
+- **Fair play without a server.** Your fleet never leaves your browser during a round.
+  Both players commit to their fleet by hash before the first shot, and each browser
+  checks the other's at the end.
+- **Quick to start.** You begin with a random legal fleet: press Ready, or tap a ship
+  to move it, rotate it, or shuffle everything.
+- **Made for phones.** Phones show one sea at a time and follow the action; wider
+  screens show both seas.
+- **Survives bad connections.** Dropped links reconnect with backoff, and a page
+  refresh restores the game.
+- **Four languages.** English, Traditional Chinese, Dutch and Spanish.
+
+## How to play
+
+1. One player creates a game and shares the QR code, link or room code.
+2. The other asks to join, and the host lets them in.
+3. Both place five ships on a 10 × 10 sea: a carrier (5 squares), a frigate (4), a
+   patrol cutter (3), a submarine (3) and a rescue boat (2).
+4. Take turns firing one shot. You are told miss, hit or sunk.
+5. The first to sink the whole enemy fleet wins. Both fleets are then revealed.
+
+## Run it locally
+
+Requires Node.js 22 or newer.
 
 ```bash
 npm install
-npm run dev              # http://localhost:5174/sea-battle/
-npm run dev:https        # HTTPS on your LAN, for testing with a phone
-npm run check            # lint + typecheck + unit and component tests
-npm run test:e2e         # Playwright, deterministic local transport
-npm run test:e2e:webrtc  # Playwright, real PeerJS/WebRTC (needs internet)
-npm run build
-npm run deploy           # asks before uploading; needs .env (see .env.example)
 ```
-
-### Artwork
-
-The ships, shot markers, water and cover illustration were generated with the OpenAI
-Images API and are shipped as plain WebP files in `public/art/`. The game itself makes
-no AI calls. If an image fails to load, ships fall back to a simple drawn hull.
 
 ```bash
-node --env-file=../who-is-who/.env scripts/generate-art.mjs --all   # originals -> art/raw/ (costs money)
-node --env-file=../who-is-who/.env scripts/generate-art.mjs sub --force --reference art/raw/flagship.png
-node scripts/optimize-art.mjs                                        # art/raw/ -> public/art/
+npm run dev
 ```
 
-To play against yourself, open `http://localhost:5174/sea-battle/?transport=local` in
-two tabs (dev builds only).
+Then open `http://localhost:5174/sea-battle/`. To play against yourself, open
+`http://localhost:5174/sea-battle/?transport=local` in two tabs. That transport links
+tabs directly and exists in dev builds only.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server on port 5174 |
+| `npm run dev:https` | HTTPS on your LAN, for testing with a phone |
+| `npm run check` | Lint, typecheck, unit and component tests |
+| `npm run test:e2e` | Playwright with the deterministic local transport |
+| `npm run test:e2e:webrtc` | Playwright over real PeerJS/WebRTC (needs internet) |
+| `npm run build` | Production build in `dist/` |
+| `npm run deploy` | Uploads to S3 and invalidates CloudFront; asks first, needs `.env` |
+
+First time only, for the end-to-end tests: `npx playwright install chromium`.
 
 ## How it works
 
@@ -53,25 +97,52 @@ src/
     screens/ hooks/ styles/ tests/
 e2e/                   Playwright tests
 infrastructure/        AWS runbook, distribution helper, bucket policy
+scripts/               Artwork generation and optimization, deploy
 ```
 
 | Decision | Rationale |
 |---|---|
+| Host-authoritative reducer | The host validates every command against a state machine and publishes the full public state with a revision number. The guest mirrors it. |
 | Fleets never leave the browser | Each browser judges the shots fired at its own fleet and reports miss, hit or sunk. The host coordinates turns without knowing where the guest's ships are. |
-| Commit, then reveal | Before the first shot each player publishes `SHA-256([roundId, fleet, nonce])`. At the end both reveal, and each browser replays every shot against the revealed fleet. A moved ship or a false "miss" fails the fair-play check. |
-| One shot per turn | Simple and quick to explain. A sunk ship is announced with its name and squares. |
-| Start from a random legal fleet | A young player can press "Ready" at once; others tap a ship and tap the water to move it, rotate, or shuffle. |
-| Phones show one sea at a time | The view follows the action (enemy waters on your turn, your fleet on theirs) after a one-second pause so you see where a shot landed. Wider screens show both seas. |
-| Platform code is copied, not linked | Each game builds and deploys on its own. If a third game arrives, extract `src/platform` into a shared package. |
+| Commit, then reveal | Before the first shot each player publishes `SHA-256([roundId, fleet, nonce])`. At the end both reveal, and each browser replays every shot against the revealed fleet. A moved ship or a false "miss" fails the check and the players are warned. |
+| Transport behind an interface | PeerJS sits behind `Transport`/`Connection`. Unit tests use an in-memory transport, end-to-end tests use BroadcastChannel, production uses WebRTC. |
+| Validated protocol | Every message is checked with Zod. Envelopes carry version, room, round, message ID and sequence number; duplicates, stale rounds and malformed messages are rejected. |
+| Platform code is copied, not linked | Each game builds and deploys on its own. A third game would be the moment to extract `src/platform` into a shared package. |
 
-Rules, recovery (reconnect with backoff, refresh restores from `sessionStorage`),
-languages (English, Traditional Chinese, Dutch, Spanish) and the transport abstraction
-are the same as in Who Is Who; see its README for the details.
+### Artwork
+
+The ships, shot markers, water and cover illustration were generated once with the
+OpenAI Images API and are shipped as plain WebP files in `public/art/`. The game makes
+no AI calls. If an image fails to load, ships fall back to a simple drawn hull.
+
+```bash
+node --env-file=.env scripts/generate-art.mjs --all
+```
+
+```bash
+node scripts/optimize-art.mjs
+```
+
+The first command needs `OPENAI_API_KEY` in a local `.env` and costs money on that
+account; originals go to `art/raw/`. The second turns them into the files in
+`public/art/`.
+
+### Deployment
+
+The game is a static site: an S3 bucket behind CloudFront, served under `/sea-battle/`.
+[infrastructure/RUNBOOK.md](infrastructure/RUNBOOK.md) lists the AWS steps. Copy
+`.env.example` to `.env` and fill in your own bucket and distribution before running
+`npm run deploy`. `.env` is git-ignored.
 
 ## Known limits
 
-- Signaling depends on the free public PeerJS service, and there is **no relay server**:
-  two devices that cannot reach each other directly (seen once on a shared Wi-Fi) will
-  fail to connect and are told to try another network.
+- **No relay server.** Signaling uses the free public PeerJS service, and there is no
+  TURN relay. Two devices that cannot reach each other directly, which can happen on
+  some shared Wi-Fi networks, fail to connect and are told to try another network.
 - Two players only.
-- Not yet tried on two physical devices.
+- A browser game cannot be cheat-proof. The commit–reveal check detects a moved ship
+  or a false answer after the round; it does not prevent them.
+
+## Author
+
+[santiago-pan](https://github.com/santiago-pan)
