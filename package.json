@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test --grep-invert @webrtc",
     "test:e2e:webrtc": "playwright test --grep @webrtc",
+    "test:e2e:relay": "playwright test --config playwright.relay.config.ts",
     "check": "npm run lint && npm run typecheck && npm run test",
     "deploy": "bash scripts/deploy.sh"
   },
