@@ -59,6 +59,11 @@ describe('invitation URLs', () => {
     expect(readInvitation(url)).toBe('K7X92BQM');
   });
 
+  it('opens the game folder, not a language page, so each player keeps their language', () => {
+    const url = buildInvitationUrl('K7X92BQM', 'https://games.onepanfamily.com/sea-battle/zh/');
+    expect(url).toBe('https://games.onepanfamily.com/sea-battle/?room=K7X92BQM');
+  });
+
   it('ignores malformed room parameters', () => {
     expect(readInvitation('https://games.onepanfamily.com/sea-battle/?room=<script>')).toBeNull();
     expect(readInvitation('https://games.onepanfamily.com/sea-battle/')).toBeNull();
