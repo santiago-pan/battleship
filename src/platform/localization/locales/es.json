@@ -143,5 +143,12 @@
   "error": {
     "createFailed": "No pudimos crear la sala. Revisa tu conexión a internet e inténtalo de nuevo.",
     "insecureContext": "Esta página necesita una conexión segura (HTTPS) para mantener tu flota en secreto."
+  },
+  "about": {
+    "summary": "Para madres y padres",
+    "intro": "Batalla en el mar es un juego gratuito de barcos escondidos para dos jugadores, en dos móviles, tabletas u ordenadores, en la misma habitación o a distancia. Cada jugador esconde cinco barcos en una cuadrícula y, por turnos, decís casillas (agua, tocado o hundido) hasta que una flota entera acaba en el fondo del mar.",
+    "practiseTitle": "Qué practican los niños",
+    "practise": "Leer coordenadas como B4, planificar y razonar, recordar lo que ya se ha probado, y respetar los turnos y saber perder.",
+    "free": "Gratis, sin anuncios y sin cuentas. Un jugador crea una sala y comparte un código QR, un enlace o el código de sala; el otro se une. Para mayores de 6 años."
   }
 }

@@ -143,5 +143,12 @@
   "error": {
     "createFailed": "We konden geen kamer maken. Check je internetverbinding en probeer het opnieuw.",
     "insecureContext": "Deze pagina heeft een veilige (HTTPS) verbinding nodig om je vloot geheim te houden."
+  },
+  "about": {
+    "summary": "Voor ouders",
+    "intro": "Slag op zee is een gratis spel met verstopte schepen voor twee spelers, op twee telefoons, tablets of computers, in dezelfde kamer of ver uit elkaar. Elke speler verstopt vijf schepen op een rooster; om de beurt noem je een vakje (raak, mis of gezonken) tot een hele vloot op de zeebodem ligt.",
+    "practiseTitle": "Wat kinderen oefenen",
+    "practise": "Coördinaten zoals B4 lezen, plannen en logisch raden, onthouden wat al geprobeerd is, en op je beurt wachten en sportief verliezen.",
+    "free": "Gratis, zonder advertenties en zonder account. Eén speler maakt een kamer en deelt een QR-code, link of kamercode; de ander doet mee. Vanaf 6 jaar."
   }
 }

@@ -143,5 +143,12 @@
   "error": {
     "createFailed": "We couldn't create a room. Check your internet connection and try again.",
     "insecureContext": "This page needs a secure (HTTPS) connection to keep your fleet secret."
+  },
+  "about": {
+    "summary": "For parents",
+    "intro": "Sea Battle is a free two-player game of hidden ships, played on two phones, tablets or computers, in the same room or far apart. Each player hides five ships on a grid, then you take turns calling squares (hit, miss or sunk) until one whole fleet is at the bottom of the sea.",
+    "practiseTitle": "What children practise",
+    "practise": "Reading grid coordinates like B4, planning and logical guessing, remembering what has been tried, and taking turns and losing gracefully.",
+    "free": "Free, with no ads and no accounts. One player creates a room and shares a QR code, link or room code; the other joins. For ages 6 and up."
   }
 }
